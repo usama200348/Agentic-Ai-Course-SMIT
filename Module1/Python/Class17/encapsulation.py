@@ -17,3 +17,24 @@ print(s.get_sides())
 
 s.set_sides(2)
 print(s.get_sides())
+
+
+
+class vehicle:
+    def __init__(self,model,brand,doors):
+        self.model = model
+        self.brand = brand
+        self.__doors = doors #This Is a private Variable
+
+    def __vaildate(self,doors):
+        if doors < 2:
+            raise ValueError('No Car Has Less THan 2 Doors')
+
+    def describe(self):
+        self.__vaildate(self.__doors)
+        print(f'This {self.brand} car has {self.__doors} and has {self.model}')
+
+
+v = vehicle(2020,'Toyota',4)
+# v.__vaildate(1)
+v.describe()
